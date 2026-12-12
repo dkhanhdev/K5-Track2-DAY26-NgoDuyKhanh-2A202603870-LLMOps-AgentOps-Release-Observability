@@ -1,0 +1,4 @@
+Replayed 14 traced eval reports, matched per-ticket outputs and verified 4 gates and 5 audit records. Verified 9 representative Langfuse Cloud traces and the CP1 feedback score.
+T006 [True, False, False] [False, True, True] [(819.3, 7.23e-05), (1652.1, 0.001205)]
+T008 [True, True, False] [False, False, True] [(1001.6, 7.290000000000001e-05), (1837.4, 0.001215)]
+File v1.yaml đã bị sửa sau khi đăng ký: digest sha256:f749318531a3be89 khác sha256:417e8368e80dc27a trong registry. Version là bất biến — hoàn tác thay đổi và tạo bundle mới.
