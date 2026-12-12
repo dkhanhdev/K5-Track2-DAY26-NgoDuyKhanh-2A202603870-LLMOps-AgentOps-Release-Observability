@@ -1,4 +1,4 @@
-# Báo cáo cá nhân Day26 — Ngô Duy Khanh · 2A202603870
+# Báo cáo cá nhân Day26 — Ngô Duy Khánh · 2A202603870
 
 ## 1. Thông tin
 
