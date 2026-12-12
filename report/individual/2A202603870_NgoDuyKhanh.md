@@ -58,7 +58,7 @@ p95 tăng 2,07% (tỷ lệ 1,0207, dưới giới hạn 1,3). Chi phí tăng 14,
 
 Lần chạy `--judge-timeout 0.3` chỉ chấm 14/20 ticket mỗi phía (coverage 70%, yêu cầu 90%). Audit ghi `paused`, mã `rel-9a6bf827ee`, và nhãn production vẫn ở v1. Lần chấm đủ đi qua gate, audit ghi `promoted`, mã `rel-257e492663`, chuyển production sang v2. [Gate lần pause](../../submission/reports/rel-9a6bf827ee-gate.json) · [Audit](../../release/audit_log.jsonl).
 
-Lệnh CI local cho v2 trả mã 0. Đối chiếu cùng ticket T006 trên Langfuse: v1 `7b381eb83f491553b079b567113dd573`, v2 `c6dbd6e46de0f84fc8d649c1377cef21`. Ảnh PR check xanh đang chờ push. [Log CI local](../../submission/evidence/cp4-ci-local.log) · [Bằng chứng Langfuse](../../submission/evidence/langfuse-traces.md).
+Lệnh CI local cho v2 trả mã 0. Đối chiếu cùng ticket T006 trên Langfuse: v1 `7b381eb83f491553b079b567113dd573`, v2 `c6dbd6e46de0f84fc8d649c1377cef21`. PR #1 đã merge. Sau khi merge, chạy workflow thủ công trên commit của nhánh release/v2 cho kết quả PASS so với baseline v1. [PR v2](https://github.com/dkhanhdev/K5-Track2-DAY26-NgoDuyKhanh-2A202603870-LLMOps-AgentOps-Release-Observability/pull/1) · [Run GitHub Actions](https://github.com/dkhanhdev/K5-Track2-DAY26-NgoDuyKhanh-2A202603870-LLMOps-AgentOps-Release-Observability/actions/runs/48989658280) · [Ảnh PR](../../submission/evidence/cp4-pr-green.png) · [Ảnh run](../../submission/evidence/cp4-ci-green.png). [Log CI local](../../submission/evidence/cp4-ci-local.log) · [Bằng chứng Langfuse](../../submission/evidence/langfuse-traces.md).
 
 ## 6. CP5 — Báo cáo sự cố hotfix
 
@@ -95,7 +95,7 @@ python src/run.py rollback --to-version 2 --reason "Khôi phục v2 sau khi xác
 
 Lệnh mất khoảng 2,20 giây, gồm khởi động Python và đồng bộ nhãn Langfuse. Registry dời nhãn về bundle v2 đã đăng ký nên bỏ qua build, eval và deploy lại. Eval sau rollback cho lại score 81,67% và p95 khoảng 1105 ms. [Log rollback](../../submission/evidence/cp5-rollback.log) · [Eval sau rollback](../../submission/reports/eval-v2-fbbc822d.json).
 
-Lệnh CI local của v3 trả mã 1. Ảnh PR check đỏ đang chờ push và mở PR riêng. [Log CI local](../../submission/evidence/cp5-ci-local.log).
+Lệnh CI local của v3 trả mã 1. PR #2 đang mở. Workflow chạy thủ công trên commit hotfix trả FAIL vì p95_latency_ratio = 1,7544 và cost_ratio = 16,6438. Trạng thái commit trên mỗi PR dẫn tới run tương ứng. [PR hotfix](https://github.com/dkhanhdev/K5-Track2-DAY26-NgoDuyKhanh-2A202603870-LLMOps-AgentOps-Release-Observability/pull/2) · [Run GitHub Actions](https://github.com/dkhanhdev/K5-Track2-DAY26-NgoDuyKhanh-2A202603870-LLMOps-AgentOps-Release-Observability/actions/runs/48989742265) · [Ảnh PR](../../submission/evidence/cp5-pr-red.png) · [Ảnh run](../../submission/evidence/cp5-ci-red.png). [Log CI local](../../submission/evidence/cp5-ci-local.log).
 
 ## 7. Bonus
 
@@ -109,7 +109,7 @@ Langfuse trả `401` khi dùng URL EU với project vùng US. Chuyển `LANGFUSE
 
 ## 9. Tự đánh giá
 
-CP1 có bốn trace thật và score đã xác nhận. CP2–CP5 có các report khớp khi chạy lại, kết quả gate, audit và trace đối chiếu. B1 có hai test, B2 có log PSI và report peak. Bằng chứng Langfuse hiện gồm bản đọc qua API và link trong project. Ảnh giao diện hoặc link công khai cho người chấm, ảnh PR check xanh/đỏ, và việc nộp LMS vẫn còn mở.
+CP1 có bốn trace thật và score đã xác nhận. CP2–CP5 có các report khớp khi chạy lại, kết quả gate, audit và trace đối chiếu. B1 có hai test, B2 có log PSI và report peak. Bằng chứng Langfuse hiện gồm bản đọc qua API và link trong project. Đã lưu ảnh và link kết quả GitHub cho hai PR. Ảnh giao diện Langfuse hoặc link chia sẻ công khai cho người chấm và việc nộp LMS còn mở.
 
 Tình huống hotfix cho thấy chất lượng phân loại, độ trễ và chi phí có thể dịch chuyển theo các hướng khác nhau. Bản v3 đạt score cao nhất nhưng không đáp ứng giới hạn vận hành của policy.
 
