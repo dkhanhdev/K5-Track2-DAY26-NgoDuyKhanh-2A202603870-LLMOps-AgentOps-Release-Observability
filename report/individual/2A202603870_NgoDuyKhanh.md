@@ -109,7 +109,7 @@ Langfuse trả `401` khi dùng URL EU với project vùng US. Chuyển `LANGFUSE
 
 ## 9. Tự đánh giá
 
-CP1 có bốn trace thật và score đã xác nhận. CP2–CP5 có các report khớp khi chạy lại, kết quả gate, audit và trace đối chiếu. B1 có hai test, B2 có log PSI và report peak. Bằng chứng Langfuse hiện gồm bản đọc qua API và link trong project. Đã lưu ảnh và link kết quả GitHub cho hai PR. Ảnh giao diện Langfuse hoặc link chia sẻ công khai cho người chấm và việc nộp LMS còn mở.
+CP1 có bốn trace thật và score đã xác nhận. CP2–CP5 có các report khớp khi chạy lại, kết quả gate, audit và trace đối chiếu. B1 có hai test, B2 có log PSI và report peak. Bằng chứng Langfuse hiện gồm bản đọc qua API và link trong project. Đã lưu ảnh và link kết quả GitHub cho hai PR. Người chấm có thể mở [9 trace công khai và ảnh giao diện Langfuse](../../submission/evidence/langfuse-traces.md). Còn bước nộp link repo trên LMS.
 
 Tình huống hotfix cho thấy chất lượng phân loại, độ trễ và chi phí có thể dịch chuyển theo các hướng khác nhau. Bản v3 đạt score cao nhất nhưng không đáp ứng giới hạn vận hành của policy.
 
